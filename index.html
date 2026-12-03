@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="潮流周刊第 226 至 275 期里的工具、网站和文章索引。" />
+    <link rel="icon" href="data:," />
+    <title>潮流周刊资源索引</title>
+    <script defer src="https://cloud.umami.is/script.js" data-website-id="e01c9f78-4607-4e60-b01c-77c8190b12b4"></script>
+    <link rel="stylesheet" href="./styles.css" />
+    <script type="module" src="./app.js"></script>
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="topbar">
+        <a class="brand" href="./" aria-label="潮流周刊资源索引首页">潮流周刊资源索引</a>
+        <nav class="topnav" aria-label="页面操作">
+          <span>第 226 至 275 期</span>
+          <a href="https://weekly.tw93.fun" target="_blank" rel="noreferrer">原周刊</a>
+          <a href="./data/catalog.json" download>JSON</a>
+          <button id="theme-toggle" class="text-button" type="button">深色模式</button>
+        </nav>
+      </header>
+
+      <main>
+        <section id="catalog" aria-labelledby="page-title">
+          <div class="list-heading">
+            <div>
+              <h1 id="page-title">资源列表</h1>
+              <p>工具、网站和文章，按最近推荐排序。</p>
+            </div>
+            <p id="result-count" class="result-count" aria-live="polite">正在读取</p>
+          </div>
+
+          <div class="toolbar" aria-label="目录筛选">
+            <label class="search-field">
+              <span>搜索</span>
+              <input id="search-input" type="search" placeholder="名称、简介、域名或期号" autocomplete="off" />
+            </label>
+            <div class="filter-row">
+              <label class="select-field">
+                <span>分组</span>
+                <select id="group-filter">
+                  <option value="all">全部</option>
+                </select>
+              </label>
+              <label class="select-field">
+                <span>类型</span>
+                <select id="type-filter">
+                  <option value="all">全部</option>
+                </select>
+              </label>
+              <label class="select-field">
+                <span>原栏目</span>
+                <select id="section-filter">
+                  <option value="all">全部</option>
+                </select>
+              </label>
+              <label class="select-field sort-field">
+                <span>排序</span>
+                <select id="sort-select">
+                  <option value="latest">最新推荐</option>
+                  <option value="oldest">最早推荐</option>
+                  <option value="name">名称排序</option>
+                </select>
+              </label>
+              <button id="reset-button" class="reset-button" type="button">清除</button>
+            </div>
+          </div>
+
+          <div id="loading-state" class="loading-list" aria-label="正在读取目录">
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+          </div>
+          <div id="resource-list" class="resource-list" hidden></div>
+          <div id="empty-state" class="empty-state" hidden>
+            <p>没有找到匹配内容。</p>
+            <button id="empty-reset-button" class="button" type="button">清除筛选</button>
+          </div>
+          <div id="error-state" class="error-state" hidden>
+            <p>目录暂时无法读取。</p>
+            <span id="error-message">请稍后重试。</span>
+            <button id="retry-button" class="button" type="button">重新读取</button>
+          </div>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <span>数据来自潮流周刊公开 API · v0.1.0</span>
+        <a href="https://github.com/holynova/weekly-tools-atlas" target="_blank" rel="noreferrer">GitHub</a>
+        <a href="https://weekly.tw93.fun" target="_blank" rel="noreferrer">weekly.tw93.fun</a>
+      </footer>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,14 @@
+{
+  "name": "weekly-tools-atlas",
+  "version": "0.1.0",
+  "private": true,
+  "description": "潮流周刊第 226 至 275 期的工具与网站索引",
+  "type": "module",
+  "scripts": {
+    "collect": "node scripts/fetch-data.mjs",
+    "validate": "node scripts/validate-data.mjs",
+    "refresh": "npm run collect && npm run validate",
+    "dev": "node scripts/serve.mjs",
+    "test": "npm run validate && node --check app.js && node --check scripts/fetch-data.mjs && node --check scripts/serve.mjs"
+  }
+}
